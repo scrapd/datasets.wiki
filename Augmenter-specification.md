@@ -8,11 +8,26 @@ An augmenter reads a data set, uses the content to perform operations or to quer
 
 ## Conventions
 
-* Input
-  * A JSON file representing the data set.
-  * The internal format is a list of objects.
-* Output
-  * on-screen or in-place
+### General
+
+* The idea is that the augmenter can be piped together:
+
+```bash
+cat fatalities-2019-raw.json | scrapd-augmenter-geocoding-geocensus | scrapd-augmenter-geocoding-tamu
+```
+
+* They should not have any external dependency other than what ScrAPD uses.
+* Then must be written in Python or Go.
+* They must have unit and integration tests.
+
+### Input
+
+* A JSON file representing the data set.
+* The internal format is a list of objects.
+
+### Output
+
+* on-screen or in-place
 
 ### Naming
 
@@ -22,5 +37,6 @@ An augmenter reads a data set, uses the content to perform operations or to quer
 * All the components of the name must be in lower case
 
 #### Examples
+
 * scrapd-augmenter-geocoding-geocensus
 * scrapd-augmenter-geocoding-tamu
