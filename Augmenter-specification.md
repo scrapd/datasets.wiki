@@ -1,6 +1,8 @@
 ## Goal
 
-The goal of the augmenter is to automatically augment the raw data sets with extra information. An example is the geocoding augmenter which adds coordinate to a fatality entry.
+The goal of the augmenters is to automatically augment the raw data sets with extra information. 
+
+An example is the geocoding augmenter which adds coordinates to a fatality entry.
 
 ## How it works
 
