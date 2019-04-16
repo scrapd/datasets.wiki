@@ -12,15 +12,22 @@ An augmenter reads a data set, uses the content to perform operations or to quer
 
 ### General
 
-* The idea is that the augmenter can be piped together:
+* Augmenters must have the option to be piped together:
 
 ```bash
 cat fatalities-2019-raw.json | scrapd-augmenter-geocoding-geocensus | scrapd-augmenter-geocoding-tamu
 ```
 
-* They should not have any external dependency other than what ScrAPD uses.
-* Then must be written in Python or Go.
-* They must have unit and integration tests.
+* Augmenters must have the option to update the data in place:
+
+```bash
+python scrapd-augmenter-geocoding-geocensus.py -i fatalities-all-augmented.json
+```
+
+* Augmenters must be able to read from `stdin`.
+* Augmenters must be written in Python or Go.
+* Augmenters should not have any external dependency other than what ScrAPD uses (if written in Python).
+* Augmenters must have unit and integration tests.
 
 ### Input
 
