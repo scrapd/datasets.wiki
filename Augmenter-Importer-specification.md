@@ -40,8 +40,9 @@ python scrapd-augmenter-geocoding-geocensus.py -i fatalities-all-augmented.json
 
 ### Naming
 
-* The general format is: `scrapd-augmenter-{operation_or_type}-{service}`.
-  * `operation_or_type`: the type of operation performed by the augmenter or the type of data added to the data set
+* The general format is: `scrapd-{type}-{operation_or_datatype}-{service}`.
+  * `type`: tool type (`augmenter` or `importer`)
+  * `operation_or_datatype`: the type of operation performed by the augmenter or the type of data added to the data set
   * `service`: the name of the service used to perform the operation or retrieve the data
 * All the components of the name must be in lower case
 
@@ -49,3 +50,4 @@ python scrapd-augmenter-geocoding-geocensus.py -i fatalities-all-augmented.json
 
 * scrapd-augmenter-geocoding-geocensus
 * scrapd-augmenter-geocoding-tamu
+* scrapd-importer-dataset-apd
