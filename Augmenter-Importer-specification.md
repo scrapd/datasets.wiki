@@ -6,39 +6,49 @@ An example is the geocoding augmenter which adds coordinates to a fatality entry
 
 ## How it works
 
-An augmenter reads a data set, uses the content to perform operations or to query services, and returns the augmented data.
+An augmenter is in charge of generating data to augment a raw data set. It generates a file containing set of extra data that will be injected into the raw data set. This file is called an "augmentation".
+
+The way it works is very similar to generating database migrations and applying them. "Augmentations" are applied using the `scrapd-merger` tool.
 
 ## Conventions
 
 ### General
 
-* Augmenters must have the option to be piped together:
-
-```bash
-cat fatalities-2019-raw.json | scrapd-augmenter-geocoding-geocensus | scrapd-augmenter-geocoding-tamu
-```
-
-* Augmenters must have the option to update the data in place:
-
-```bash
-python scrapd-augmenter-geocoding-geocensus.py -i fatalities-all-augmented.json
-```
-
-* Augmenters must be able to read from `stdin`.
 * Augmenters must be written in Python or Go.
 * Augmenters should not have any external dependency other than what ScrAPD uses (if written in Python).
 * Augmenters must have unit and integration tests.
+* Augmenters must generate a file containing the data to be injected into a fatality case. 
+* A file containing the data to be injected is called an augmentation.
+* An augmentation is applied using the `scrapd-merger`.
+  * The key for matching the information is `"Case"`.
+  * If `"Case"` is not found, the entry is ignored.
 
 ### Input
 
-* A JSON file representing the data set.
-* The internal format is a list of objects.
+* A JSON file representing the raw data set.
+* The format is a list of objects.
 
 ### Output
 
-* on-screen or in-place
+* On-screen or in a file
+* The format is a list of objects:
 
-### Naming
+```json
+[
+  {
+    "Case": "19-0400694",
+    "Latitude": 30.303625,
+    "Longitude": -97.67139
+  },
+  {
+    "Case": "19-0370320",
+    "Latitude": 30.243967,
+    "Longitude": -97.764366
+  }
+]
+```
+
+### Augmenters naming
 
 * The general format is: `scrapd-{type}-{operation_or_datatype}-{service}`.
   * `type`: tool type (`augmenter` or `importer`)
@@ -48,6 +58,21 @@ python scrapd-augmenter-geocoding-geocensus.py -i fatalities-all-augmented.json
 
 #### Examples
 
-* scrapd-augmenter-geocoding-geocensus
-* scrapd-augmenter-geocoding-tamu
-* scrapd-importer-dataset-apd
+* scrapd-augmenter-geocoding-geocensus.py
+* scrapd-augmenter-geocoding-tamu.py
+* scrapd-importer-dataset-apd.py
+
+### Augmentation naming
+
+The naming convention for the augmentations is very similar to the augmenters one, **EXCEPT** it **MUST** include the year:
+
+* The general format is: `augmentation-{type}-{service}-{year}`.
+  * `type`: the type of operation performed by the augmenter or the type of data added to the data set
+  * `service`: the name of the service used to perform the operation or retrieve the data
+* All the components of the name must be in lower case
+
+#### Examples
+
+* augmentation-geocoding-geocensus-2017.json
+* augmentation-geocoding-tamu-2017.json
+* augmentation-import-apd-2017.json
