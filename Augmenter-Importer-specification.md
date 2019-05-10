@@ -66,8 +66,8 @@ The way it works is very similar to generating database migrations and applying 
 
 The naming convention for the augmentations is very similar to the augmenters one, **EXCEPT** it **MUST** include the year:
 
-* The general format is: `augmentation-{type}-{service}-{year}`.
-  * `type`: the type of operation performed by the augmenter or the type of data added to the data set
+* The general format is: `augmentation-{operation_or_datatype}-{service}-{year}`.
+  * `operation_or_datatype`: the type of operation performed by the augmenter or the type of data added to the data set
   * `service`: the name of the service used to perform the operation or retrieve the data
 * All the components of the name must be in lower case
 
