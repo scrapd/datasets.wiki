@@ -23,6 +23,17 @@ The way it works is very similar to generating database migrations and applying 
   * The key for matching the information is `"Case"`.
   * If `"Case"` is not found, the entry is ignored.
 
+### Options
+
+The augmenters must implement the following flags:
+
+* Include entries without results (they are excluded by default)
+  * `-e, --empties`
+* Include entries which don't match an existing entry
+  * `-x, --extras`
+* Add existing augmentation to avoid reprocessing entries that where previously processed
+  * `--augmentations [augmentation_1, ...]`
+
 ### Input
 
 * A JSON file representing the raw data set.
