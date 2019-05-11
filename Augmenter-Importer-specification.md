@@ -16,7 +16,7 @@ The way it works is very similar to generating database migrations and applying 
 
 * Augmenters must be written in Python or Go.
 * Augmenters should not have any external dependency other than what ScrAPD uses (if written in Python).
-* Augmenters must have unit and integration tests.
+* Augmenters must have unit as well as integration tests (if applicable).
 * Augmenters must generate a file containing the data to be injected into a fatality case. 
 * A file containing the data to be injected is called an augmentation.
 * An augmentation is applied using the `scrapd-merger`.
